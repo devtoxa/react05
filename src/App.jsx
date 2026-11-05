@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 
 function App() {
@@ -13,10 +13,12 @@ function App() {
 
   const array = ["-1", "-10", "-100", "+100", "+10", "+1"];
   return (
-    <div>
+    <div className="App">
       <h1>Simple Counter</h1>
       <input onChange={handleInput} />
       <h2>{text}</h2>
+      <div>현재 카운트 :</div>
+      <div>{count}</div>
       <div>
         {array.map((element, i) => (
           <button key={i}
@@ -27,7 +29,6 @@ function App() {
             {element}
           </button>
         ))}
-        <div>{count}</div>
       </div>
     </div>
   )
