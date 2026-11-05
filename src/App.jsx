@@ -1,35 +1,37 @@
-import { useState } from 'react'
+
 import './App.css'
+import Viewer from './component/Viewer'
+import Controller from './component/Controller'
+import { useEffect, useState } from 'react'
 
 function App() {
   const [count, setCount] = useState(0)
-  const [text, setText] = useState('')
-  const handleCount = (step) => {
-    setCount(count + parseInt(step))
+  const handleSetCount = (v) => {
+    setCount(count + v)
   }
-  const handleInput = (e) => {
+  const [text, setText] = useState('')
+  const handleChangeText = (e) => {
     setText(e.target.value)
   }
-
-  const array = ["-1", "-10", "-100", "+100", "+10", "+1"];
+  //콜백함수, 배열
+  useEffect(() => {
+    console.log('update', text, count)
+  }, [text, count])
   return (
     <div className="App">
-      <h1>Simple Counter</h1>
-      <input onChange={handleInput} />
-      <h2>{text}</h2>
-      <div>현재 카운트 :</div>
-      <div>{count}</div>
-      <div>
-        {array.map((element, i) => (
-          <button key={i}
-            type="button"
-            className="counter"
-            onClick={() => handleCount(element)}
-          >
-            {element}
-          </button>
-        ))}
-      </div>
+      <h1>
+        Simple Counter
+      </h1>
+      <section>
+        <input onChange={handleChangeText}></input>
+        <h3>{text}</h3>
+      </section>
+      <section>
+        <Viewer count={count} />
+      </section>
+      <section>
+        <Controller handleSetCount={handleSetCount} />
+      </section>
     </div>
   )
 }
